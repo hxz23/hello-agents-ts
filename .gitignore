@@ -1,0 +1,14 @@
+# 依赖目录
+node_modules/
+# 编译输出目录
+dist/
+# 环境变量
+.env
+# 编辑器缓存
+.idea/
+.vscode/
+*.swp
+# 日志
+*.log
+# npm 缓存
+npm-debug.log*
