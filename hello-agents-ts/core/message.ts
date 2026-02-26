@@ -12,4 +12,6 @@ export interface Message {
   role: MessageRole;
   timestamp?: Date;
   metadata?: Record<string, any>;
+  tool_calls?: {};
+  tool_call_id?: string;
 }

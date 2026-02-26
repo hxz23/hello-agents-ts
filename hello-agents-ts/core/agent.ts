@@ -97,4 +97,26 @@ export abstract class Agent {
   addMessage(message: Message) {
     this.historyManager.append(message);
   }
+
+  // tool
+  async executeToolCall(tool_name: string, tool_args: Record<string, any>): Promise<string> {
+    if (!this.toolRegister) {
+      return '❌ 错误：未配置工具注册表';
+    }
+
+    // 执行工具
+    try {
+      const response = await this.toolRegister.execute(tool_name, tool_args);
+
+      // 根据执行结果添加前缀
+      if (!response.success) {
+        const errorCode = response.error?.message || 'UNKNOWN';
+        return `❌ 错误 [${errorCode}]: ${response.error?.message}`;
+      } else {
+        return JSON.stringify(response.data, null, 2);
+      }
+    } catch (error) {
+      return `❌ 工具调用失败：${(error as Error).message}`;
+    }
+  }
 }

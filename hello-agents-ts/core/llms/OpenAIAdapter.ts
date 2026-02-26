@@ -1,6 +1,6 @@
 import OpenAI from 'openai';
 import { BaseLLMAdapter } from './BaseLLMAdapter';
-import { LLMResponse, LLMStreamChunk } from '../llm_response';
+import { LLMResponse, LLMStreamChunk, LLMResponseChoice } from '../llm_response';
 import { Message } from '../message';
 import { Tool } from '../../tools/tool';
 import { zodToJsonSchema } from 'zod-to-json-schema';
@@ -45,7 +45,7 @@ export class OpenAIAdapter extends BaseLLMAdapter {
     };
 
     return {
-      choices: completion.choices,
+      choices: completion.choices as LLMResponseChoice[],
       content: completion.choices[0].message.content || '',
       model: completion.model,
       usage,
@@ -81,10 +81,7 @@ export class OpenAIAdapter extends BaseLLMAdapter {
 
     console.log('Tools list:', toolsList);
     const messageList: OpenAI.ChatCompletionMessageParam[] = message.map((msg) => {
-      return {
-        role: msg.role,
-        content: msg.content,
-      } as OpenAI.ChatCompletionMessageParam;
+      return msg as OpenAI.ChatCompletionMessageParam;
     });
 
     const nonStreamParams: OpenAI.ChatCompletionCreateParamsNonStreaming = {
@@ -97,6 +94,7 @@ export class OpenAIAdapter extends BaseLLMAdapter {
     const start_time = Date.now();
 
     const completion = await this.openai.chat.completions.create(nonStreamParams);
+    console.log(completion);
 
     const latency_ms = Math.round((Date.now() - start_time) * 1000);
 
@@ -107,7 +105,7 @@ export class OpenAIAdapter extends BaseLLMAdapter {
     };
 
     return {
-      choices: completion.choices,
+      choices: completion.choices as LLMResponseChoice[],
       content: completion.choices[0].message.content || '',
       model: completion.model,
       usage,
