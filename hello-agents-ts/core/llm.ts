@@ -1,4 +1,7 @@
-import { BaseLLMAdapter, create_adapter } from './llm_adapters';
+import { Tool } from '../tools/tool';
+import { create_adapter } from './llm_adapters';
+import { BaseLLMAdapter } from './llms/BaseLLMAdapter';
+
 import { LLMResponse, LLMStreamChunk } from './llm_response';
 import { Message } from './message';
 
@@ -63,6 +66,21 @@ export class HelloAgentsLLM {
 
     try {
       return this.#adapter.invoke(messages);
+    } catch (error) {
+      console.error(`调用 ${this.model} 模型时出错:`, error);
+      throw error;
+    }
+  }
+
+  async invokeWithTools(
+    messages: Message[],
+    tools: Tool<any>[],
+    toolChoice: string
+  ): Promise<LLMResponse> {
+    console.log(`🧠 正在调用 ${this.model} 模型...`);
+
+    try {
+      return this.#adapter.invokeWithTools(messages, tools, toolChoice);
     } catch (error) {
       console.error(`调用 ${this.model} 模型时出错:`, error);
       throw error;

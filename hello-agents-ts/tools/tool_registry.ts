@@ -40,8 +40,8 @@ export class ToolRegistry {
   }
 
   // 列出所有工具名称
-  listTools(): string[] {
-    return Array.from(this.tools.keys());
+  listTools(): Tool<any>[] {
+    return Array.from(this.tools.values());
   }
 
   // 获取工具实例

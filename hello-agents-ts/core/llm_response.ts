@@ -1,4 +1,5 @@
 export interface LLMResponse {
+  choices: LLMResponseChoice[];
   content: string;
   model: string;
   usage: LLMResponseUsage;
@@ -6,6 +7,7 @@ export interface LLMResponse {
   reasoning_content: string | null;
 }
 
+export interface LLMResponseChoice {}
 export interface LLMResponseUsage {
   prompt_tokens: number;
   completion_tokens: number;

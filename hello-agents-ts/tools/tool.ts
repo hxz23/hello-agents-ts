@@ -1,5 +1,6 @@
 import { ToolParams, ToolResult } from '../tools/types';
 import z from 'zod';
+import { zodToJsonSchema } from 'zod-to-json-schema';
 
 /**
  * 所有工具的基类（集成 Zod 参数校验）
